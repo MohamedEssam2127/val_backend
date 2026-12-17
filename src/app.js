@@ -8,6 +8,10 @@ const app = express();
 app.use(cors({ origin: '*' }));
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({ message: 'Server is working' });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });

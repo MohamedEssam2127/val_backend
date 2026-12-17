@@ -21,6 +21,7 @@ On startup, the API checks Cloudinary and connects to MongoDB, logging each succ
 
 | Method | Path | Purpose |
 | --- | --- | --- |
+| GET | `/` | Deployment check |
 | GET | `/api/health` | Health check |
 | GET | `/api/memories` | List memories |
 | GET | `/api/memories/:id` | Get a memory |
