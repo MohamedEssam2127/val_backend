@@ -1,0 +1,43 @@
+import cors from 'cors';
+import express from 'express';
+import memoryRoutes from './routes/memoryRoutes.js';
+import todoRoutes from './routes/todoRoutes.js';
+
+const app = express();
+
+app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(express.json());
+
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.use('/api/memories', memoryRoutes);
+app.use('/api/todos', todoRoutes);
+
+app.use((_req, res) => {
+  res.status(404).json({ message: 'Route not found' });
+});
+
+app.use((error, _req, res, _next) => {
+  if (error.name === 'ValidationError') {
+    return res.status(400).json({ message: error.message });
+  }
+
+  if (error.name === 'CastError') {
+    return res.status(400).json({ message: 'Invalid resource ID' });
+  }
+
+  if (error.name === 'MulterError') {
+    return res.status(400).json({ message: error.message });
+  }
+
+  if (error.status) {
+    return res.status(error.status).json({ message: error.message });
+  }
+
+  console.error(error);
+  return res.status(500).json({ message: 'Internal server error' });
+});
+
+export default app;
