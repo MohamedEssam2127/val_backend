@@ -5,7 +5,7 @@ import todoRoutes from './routes/todoRoutes.js';
 
 const app = express();
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 app.get('/api/health', (_req, res) => {

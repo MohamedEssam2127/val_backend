@@ -10,7 +10,7 @@ Standalone Express and MongoDB REST API following an MVC structure. Memories sto
 4. Set `MONGODB_URI` and your Cloudinary cloud name, API key, and API secret in `.env`.
 5. Run `npm run dev` for development or `npm start` to start the API.
 
-On startup, the API checks Cloudinary and connects to MongoDB, logging each successful connection. The API listens on port `3000` by default. `CORS_ORIGIN` controls the allowed frontend origin.
+On startup, the API checks Cloudinary and connects to MongoDB, logging each successful connection. The API listens on port `3000` by default. CORS allows requests from any origin; credentials are not enabled.
 
 ## Models
 
