@@ -1,9 +1,19 @@
 import cors from 'cors';
 import express from 'express';
+import connectDatabase from './config/database.js';
 import memoryRoutes from './routes/memoryRoutes.js';
 import todoRoutes from './routes/todoRoutes.js';
 
 const app = express();
+
+async function ensureDatabaseConnection(_req, _res, next) {
+  try {
+    await connectDatabase();
+    next();
+  } catch (error) {
+    next(error);
+  }
+}
 
 app.use(cors({ origin: '*' }));
 app.use(express.json());
@@ -16,8 +26,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/memories', memoryRoutes);
-app.use('/api/todos', todoRoutes);
+app.use('/api/memories', ensureDatabaseConnection, memoryRoutes);
+app.use('/api/todos', ensureDatabaseConnection, todoRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ message: 'Route not found' });

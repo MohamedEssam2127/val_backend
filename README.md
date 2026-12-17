@@ -12,6 +12,8 @@ Standalone Express and MongoDB REST API following an MVC structure. Memories sto
 
 On startup, the API checks Cloudinary and connects to MongoDB, logging each successful connection. The API listens on port `3000` by default. CORS allows requests from any origin; credentials are not enabled.
 
+The memory and todo routes connect to MongoDB when requested, which also supports Vercel's serverless Express entrypoint. Set `MONGODB_URI` in the deployment environment.
+
 ## Models
 
 - **Memory**: `title`, `tag`, `image.url`, `image.publicId`, timestamps.
